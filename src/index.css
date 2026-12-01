@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-on-primary: var(--c-on-primary);
+  --color-accent: var(--c-accent);
+  --color-soft: var(--c-soft);
+  --color-gold: var(--c-gold);
+  --color-gold-soft: var(--c-gold-soft);
+  --color-gold-ink: var(--c-gold-ink);
+  --color-active: var(--c-active);
+  --color-header: var(--c-header);
+  --color-header-ink: var(--c-header-ink);
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-arabic: var(--arabic-font, "Amiri Quran", "Amiri", serif);
+  --font-quran: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif;
+  --font-amiri: "Amiri", "Noto Naskh Arabic", serif;
+
+  --shadow-card: var(--c-shadow);
+}
+
+/* ---------- Reading themes ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --c-page: #f8f6ef;
+  --c-surface: #ffffff;
+  --c-surface-2: #f3f0e6;
+  --c-line: #e8e2d3;
+  --c-ink: #242424;
+  --c-muted: #6b685f;
+  --c-primary: #145c43;
+  --c-primary-hover: #0f4a36;
+  --c-on-primary: #ffffff;
+  --c-accent: #145c43;
+  --c-soft: #e7f0ea;
+  --c-gold: #c6a45c;
+  --c-gold-soft: #f7efdc;
+  --c-gold-ink: #85662a;
+  --c-active: #f0f6f2;
+  --c-header: #145c43;
+  --c-header-ink: #f8f6ef;
+  --c-banner-from: #17694c;
+  --c-banner-to: #0e4433;
+  --c-shadow: 0 1px 2px rgb(36 36 36 / 0.04), 0 8px 24px -14px rgb(20 60 40 / 0.18);
+}
+
+[data-theme="sepia"] {
+  color-scheme: light;
+  --c-page: #f1e7d0;
+  --c-surface: #faf3e3;
+  --c-surface-2: #eee2c8;
+  --c-line: #e0d0ae;
+  --c-ink: #3a2e1f;
+  --c-muted: #76664e;
+  --c-primary: #145c43;
+  --c-primary-hover: #0f4a36;
+  --c-on-primary: #fff8ea;
+  --c-accent: #1a5c43;
+  --c-soft: #e6e2c6;
+  --c-gold: #b8913f;
+  --c-gold-soft: #f1e3c2;
+  --c-gold-ink: #7a5a1c;
+  --c-active: #f0e8cd;
+  --c-header: #1b4d3a;
+  --c-header-ink: #faf3e3;
+  --c-banner-from: #1a5f46;
+  --c-banner-to: #123f30;
+  --c-shadow: 0 1px 2px rgb(58 46 31 / 0.05), 0 8px 24px -14px rgb(58 46 31 / 0.25);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-page: #0d1613;
+  --c-surface: #13201b;
+  --c-surface-2: #1a2b24;
+  --c-line: #243830;
+  --c-ink: #ece7da;
+  --c-muted: #9ba79f;
+  --c-primary: #1d7a57;
+  --c-primary-hover: #23916a;
+  --c-on-primary: #f8f6ef;
+  --c-accent: #6ccb9f;
+  --c-soft: rgb(108 203 159 / 0.12);
+  --c-gold: #d2b26c;
+  --c-gold-soft: rgb(210 178 108 / 0.14);
+  --c-gold-ink: #e1c68a;
+  --c-active: #162f28;
+  --c-header: #0a120f;
+  --c-header-ink: #ece7da;
+  --c-banner-from: #145c43;
+  --c-banner-to: #0a3426;
+  --c-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -16px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  background: var(--c-page);
+  color: var(--c-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
+button:not(:disabled),
+[role="button"],
+select:not(:disabled),
+label[for] {
+  cursor: pointer;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* ---------- Quran typography ---------- */
+.arabic-text {
+  font-family: var(--arabic-font);
+  font-size: var(--arabic-size);
+  line-height: var(--arabic-leading);
+  text-align: right;
+  word-spacing: 0.04em;
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+.translation-text {
+  font-size: var(--translation-size);
+  line-height: var(--translation-leading);
+}
+.translation-text:lang(ml) {
+  font-family: "Noto Sans Malayalam", var(--font-sans);
+}
+.translation-text:lang(ta) {
+  font-family: "Noto Sans Tamil", var(--font-sans);
+}
+.translation-text:lang(hi) {
+  font-family: "Noto Sans Devanagari", var(--font-sans);
+}
+.translation-text:lang(ur) {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  line-height: calc(var(--translation-leading) * 1.55);
+  font-size: calc(var(--translation-size) * 1.05);
+}
+
+/* End-of-verse rosette with Arabic-Indic numerals */
+.ayah-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-inline: 0.18em;
+  vertical-align: -0.25em;
+  font-size: 0.72em;
+  color: var(--c-gold);
+  line-height: 1;
+}
+.ayah-mark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--c-gold-soft);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.ayah-mark span {
+  position: relative;
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: 0.56em;
+  font-weight: 700;
+  color: var(--c-ink);
+  transform: translateY(-0.06em);
+}
+
+/* Large lists: skip rendering off-screen verses */
+.verse-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+  scroll-margin-top: 96px;
+}
+
+@keyframes verse-flash {
+  0% {
+    box-shadow: 0 0 0 3px var(--c-gold);
+  }
+  100% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+.verse-flash {
+  animation: verse-flash 1.8s ease-out;
+}
+
+/* ---------- Range inputs ---------- */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  --fill: 0%;
+}
+.range:focus-visible {
+  outline-offset: 0;
+  border-radius: 999px;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--c-primary) var(--fill), var(--c-line) var(--fill));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  border: 3px solid var(--c-primary);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--c-line);
+}
+.range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--c-primary);
+}
+.range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  border: 3px solid var(--c-primary);
+}
+.range:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- Panels ---------- */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.anim-sheet-up {
+  animation: sheet-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-sheet-left {
+  animation: sheet-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.18s ease-out;
+}
+.anim-pop {
+  animation: pop-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .verse-flash {
+    outline: 2px solid var(--c-gold);
+  }
+}

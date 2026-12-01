@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.claude/
+*.log
+.DS_Store
+
+# Client PDF verification: contains text derived from the client's book; kept local.
+verification/
